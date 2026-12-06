@@ -1,28 +1,72 @@
 {% extends 'Niulize/base.html' %}
 
-{% block title %}Welcome to Niulize Chat{% endblock %}
+{% block title %}Niulize Chat — Ask freely{% endblock %}
 
 {% block content %}
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8 text-center">
-            <h1 class="display-4 mb-4">Welcome to Niulize Chat</h1>
-            <p class="lead mb-4">Your AI-powered assistant for all your questions about our services.</p>
-            <div class="p-4 bg-light rounded-3 mb-4">
-                <h3 class="h4 mb-3">How can I help you today?</h3>
-                <p>Click the chat button in the bottom right corner to start a conversation!</p>
+<main>
+    <section class="hero-section">
+        <div class="page-container hero-grid">
+            <div>
+                <div class="eyebrow"><span class="eyebrow-dot"></span> Your AI conversation starts here</div>
+                <h1 class="hero-title">Ask freely.<br><span>Think clearly.</span></h1>
+                <p class="hero-description">
+                    Meet Niulize Chat, a friendly assistant for questions, ideas, and thoughtful follow-ups.
+                    Start with what’s on your mind and take the conversation from there.
+                </p>
+                <div class="hero-actions">
+                    <button type="button" id="heroChatLaunch" class="hero-button">
+                        Start a conversation <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    {% if user.is_authenticated %}
+                        <span class="hero-note">Your conversations are saved to your account.</span>
+                    {% else %}
+                        <span class="hero-note">Sign in to keep your conversation history.</span>
+                    {% endif %}
+                </div>
             </div>
-            {% if not user.is_authenticated %}
-            <div class="mt-4">
-                <a href="{% url 'login' %}" class="btn btn-primary me-3">
-                    <i class="fas fa-sign-in-alt"></i> Login
-                </a>
-                <a href="{% url 'register' %}" class="btn btn-success">
-                    <i class="fas fa-user-plus"></i> Register
-                </a>
+
+            <div class="assistant-preview" aria-label="Example conversation with Niulize">
+                <div class="preview-heading">
+                    <div class="preview-avatar"><i class="fas fa-sparkles" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="preview-name">Niulize assistant</div>
+                        <div class="preview-status">Ready when you are</div>
+                    </div>
+                </div>
+                <div class="preview-chat">
+                    <div class="preview-bubble user">I have a big idea, but I’m not sure where to begin.</div>
+                    <div class="preview-bubble bot">Let’s make it manageable. What are you hoping to create, and what feels like the first open question?</div>
+                </div>
+                <div class="preview-chips" aria-label="Conversation qualities">
+                    <span class="preview-chip"><i class="fas fa-comment-dots" aria-hidden="true"></i> Natural conversation</span>
+                    <span class="preview-chip"><i class="fas fa-lightbulb" aria-hidden="true"></i> Helpful ideas</span>
+                </div>
             </div>
-            {% endif %}
         </div>
-    </div>
-</div>
+    </section>
+
+    <section class="page-container feature-row" aria-label="Niulize Chat features">
+        <article class="feature-card">
+            <div class="feature-icon"><i class="fas fa-comments" aria-hidden="true"></i></div>
+            <div>
+                <h2>Talk it through</h2>
+                <p>Ask in your own words and explore a question one step at a time.</p>
+            </div>
+        </article>
+        <article class="feature-card">
+            <div class="feature-icon"><i class="fas fa-rotate" aria-hidden="true"></i></div>
+            <div>
+                <h2>Keep the context</h2>
+                <p>Sign in to save conversations and continue with follow-up questions.</p>
+            </div>
+        </article>
+        <article class="feature-card">
+            <div class="feature-icon"><i class="fas fa-compass" aria-hidden="true"></i></div>
+            <div>
+                <h2>Find a useful next step</h2>
+                <p>Turn a broad question into a clearer idea or practical starting point.</p>
+            </div>
+        </article>
+    </section>
+</main>
 {% endblock %}
